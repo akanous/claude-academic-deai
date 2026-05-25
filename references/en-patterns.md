@@ -178,7 +178,74 @@
 
 ---
 
-## 8. 章节首句"主题宣告"
+## 8. 隐性微对仗（Implicit Micro-Parallelism）⭐ v2 实测新发现
+
+### 识别特征
+比"Where X..., Y..." 更隐蔽，但仍被国内 AIGC 检测器命中：
+
+- `The X looks at A. The Y looks at B.`（两个短句结构平行）
+- `Lyell intervenes; the Yangs preserve.`（分号连接的双动词对比）
+- `His version explains; theirs retains.`
+- `The comparison runs on two levels. The macro level looks at... The micro level looks at...`
+- `What matters is X. What this looks like in practice: Y.`
+
+### 为什么是新模式
+在 v1 实测中，即使把显性 `Where X..., Y...` 全部拆开，剩下的隐性微对仗仍占改写后 6 个残留命中段的主要原因。检测器对**"两个长度接近的短句、相同句法位置、相似动词"**的组合很敏感。
+
+### 修复策略
+- **打破长度对称**：让两个对比句一长一短
+- **插入第三句**：在两个对比句之间塞一个"侧写"句子打断节奏
+- **改变动词位置**：让对比的动词出现在主句不同位置（一个做主动词，另一个做分词或从句中的动词）
+
+### 改写示例
+
+❌ "The comparison runs on two levels. The macro level looks at each translator's purpose, paratext, and narrative register. The micro level looks at how culture-loaded items, metaphor, and Chinese parataxis get handled sentence by sentence."
+
+✅ "The comparison works on two levels. At the macro level, what matters is each translator's purpose and the paratext built around the text. The micro level is where the real differences show up—in how culture-loaded items, metaphor, and Chinese parataxis get carried sentence by sentence."
+
+(第二句和第三句不再以 "The X level looks at" 起头；第三句长度明显大于第二句)
+
+---
+
+## 9. 抽象框架词（Abstract Framing Phrases）⭐ v2 实测新发现
+
+### 识别特征
+- `the comparison runs on...`
+- `the analysis turns on...`
+- `the framework rests on...`
+- `the question hinges on...`
+- `the matter comes down to...`
+- `the issue centers on...`
+
+这类短语本身没有特定含义，只是把抽象论点包装得"学术感"——典型 AI 文风。
+
+### 修复策略
+- 替换成具体动词 + 直接陈述
+- 比如 `The analysis turns on X` → `The analysis depends on X` 还是 AI 腔；最好改成 `If X is wrong, the analysis falls apart`
+
+---
+
+## 10. 隐蔽元描述（Stealth Meta-Description）⭐ v2 实测新发现
+
+第 1 类元描述（"This chapter provides..."）已是常识，但下面这些隐蔽变体同样命中：
+
+### 识别特征
+- `What matters is X` （在评论性段落开头）
+- `What this looks like in practice: ...`
+- `On this view, ...`
+- `On this criterion, ...`
+- `From the communicative standpoint, ...`
+- `The pattern holds when...`
+- `The voice-level divergence points to something larger.`
+
+### 修复策略
+- 在评论段落里直接说观点，不要先架个 "What matters is..." 的框
+- `On this view, X is Y` → 直接 `X is Y`
+- `The pattern holds when we turn to metaphor` → `Metaphor works the same way`
+
+---
+
+## 11. 章节首句"主题宣告"
 
 ### 识别特征
 章节开头一句话说本章是讲什么的，跟标题重复：
@@ -193,9 +260,11 @@
 ## 总体改写检查清单
 
 改写完一段后自检：
-- [ ] 元描述开头是否已删？
+- [ ] 元描述开头是否已删？（含隐蔽变体 "What matters is..." / "On this view..."）
 - [ ] 三件套节奏是否打散？
 - [ ] 对仗对比是否拆开 + 加了具体例子？
+- [ ] **隐性微对仗** 是否打破？（"The X looks at... The Y looks at..." 这种）
+- [ ] **抽象框架词** 是否替换？（"the comparison runs on", "the question hinges on"）
 - [ ] Tier 1 / Tier 2 AI 词是否替换？
 - [ ] 空洞过渡词是否删除？
 - [ ] 本段是否有至少 1 个具体锚点（引用/人名/年份/页码/引文）？
